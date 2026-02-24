@@ -1,0 +1,20 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+filterwarnings = [
+  "ignore:.*filesystem tracking backend.*:FutureWarning",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [
+  ".venv",
+  "mlruns",
+  "outputs",
+  "data",
+]
+
+[tool.ruff.lint]
+select = ["F"]

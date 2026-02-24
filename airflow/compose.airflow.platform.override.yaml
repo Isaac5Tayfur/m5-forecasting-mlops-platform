@@ -1,0 +1,62 @@
+services:
+  airflow-scheduler:
+    networks:
+    - default
+    - m5_platform
+    environment:
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow-postgres:5432/airflow
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    - AIRFLOW__WEBSERVER__SECRET_KEY=${AIRFLOW__WEBSERVER__SECRET_KEY}
+    - POSTGRES_HOST=postgres
+    - POSTGRES_PORT=5432
+    - POSTGRES_USER=${POSTGRES_USER:-m5}
+    - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-m5}
+    - POSTGRES_DB=${POSTGRES_DB:-m5}
+    - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    - MLFLOW_TRACKING_URI=http://mlflow:5000
+    - MLFLOW_S3_ENDPOINT_URL=http://minio:9000
+    - MLFLOW_BOTO_CLIENT_ADDRESSING_STYLE=path
+    - AWS_ACCESS_KEY_ID=${MINIO_ROOT_USER:-minio}
+    - AWS_SECRET_ACCESS_KEY=${MINIO_ROOT_PASSWORD:-minio12345}
+    - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+  airflow-webserver:
+    networks:
+    - default
+    - m5_platform
+    environment:
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow-postgres:5432/airflow
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    - AIRFLOW__WEBSERVER__SECRET_KEY=${AIRFLOW__WEBSERVER__SECRET_KEY}
+    - MLFLOW_TRACKING_URI=http://mlflow:5000
+    - MLFLOW_S3_ENDPOINT_URL=http://minio:9000
+    - MLFLOW_BOTO_CLIENT_ADDRESSING_STYLE=path
+    - AWS_ACCESS_KEY_ID=${MINIO_ROOT_USER:-minio}
+    - AWS_SECRET_ACCESS_KEY=${MINIO_ROOT_PASSWORD:-minio12345}
+    - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+  airflow-init:
+    networks:
+    - default
+    - m5_platform
+    environment:
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow-postgres:5432/airflow
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    - AIRFLOW__WEBSERVER__SECRET_KEY=${AIRFLOW__WEBSERVER__SECRET_KEY}
+    - AIRFLOW_ADMIN_USER=${AIRFLOW_ADMIN_USER:-airflow}
+    - AIRFLOW_ADMIN_PASSWORD=${AIRFLOW_ADMIN_PASSWORD:-airflow}
+    - AIRFLOW_ADMIN_EMAIL=${AIRFLOW_ADMIN_EMAIL:-admin@example.com}
+    - AIRFLOW_ADMIN_FIRSTNAME=${AIRFLOW_ADMIN_FIRSTNAME:-Admin}
+    - AIRFLOW_ADMIN_LASTNAME=${AIRFLOW_ADMIN_LASTNAME:-User}
+    - AIRFLOW_ADMIN_ROLE=${AIRFLOW_ADMIN_ROLE:-Admin}
+    - MLFLOW_TRACKING_URI=http://mlflow:5000
+    - MLFLOW_S3_ENDPOINT_URL=http://minio:9000
+    - MLFLOW_BOTO_CLIENT_ADDRESSING_STYLE=path
+    - AWS_ACCESS_KEY_ID=${MINIO_ROOT_USER:-minio}
+    - AWS_SECRET_ACCESS_KEY=${MINIO_ROOT_PASSWORD:-minio12345}
+    - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+networks:
+  m5_platform:
+    external: true
+    name: m5_platform

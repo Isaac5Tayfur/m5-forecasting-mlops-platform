@@ -1,0 +1,98 @@
+subset:
+  cat_id: "FOODS"
+  states: ["CA", "TX"]
+  stores: [] # if empty, infer from states
+  train_end_d: 1913
+  # A/B/C Stratification
+  n_A: 20
+  n_B: 10
+  n_C: 5
+  min_sales_for_C: 1
+
+split:
+  train_end: 1913
+  valid_end: 1941
+
+horizon: 28
+
+folds:
+  n_folds: 5
+  step: 28
+  min_train_days: 365
+
+features:
+  lags: [1, 7, 14, 28]
+  windows: [7, 14, 28]
+  history_window: 140
+
+inference:
+  strategy: "direct_multi_horizon" # or "recursive"
+
+model:
+  point_objective: "poisson" # poisson, tweedie
+  quantiles: [0.1, 0.5, 0.9]
+  seed: 42
+  num_boost_round: 1000
+  early_stopping_rounds: 50
+  eval_log_period: 100
+  lgbm_params:
+    num_threads: 4
+    max_bin: 255
+    min_data_in_leaf: 20
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 5
+    force_col_wise: true
+
+backtest:
+  valid_window_days: 28
+
+business:
+  cost_under: 3.0
+  cost_over: 1.0
+
+mlflow:
+  tracking_uri: "http://mlflow:5000"
+  experiment: "m5_forecasting_product"
+
+paths:
+  data_raw: "data/raw"
+  data_interim: "data/interim"
+  data_processed: "data/processed"
+  data_features: "data/features"
+  outputs: "outputs"
+  model_artifacts: "models/artifacts"
+
+etl:
+  use_copy: true
+
+validation:
+  enabled: true
+  sample_rows: 50000
+
+# --- MLOps: Online Serving + Model Registry + Prod Monitoring ---
+serving:
+  api_port: 8010
+  max_series_per_request: 50
+  default_horizon: 28
+
+model_registry:
+  enabled: true
+  stage_candidate: "staging"
+  stage_production: "prod"
+  point_model_name: "m5_lgbm_point"
+  quantile_model_prefix: "m5_lgbm_q"
+  gate:
+    metric: "valid_wape"
+    max_value: 1.0
+    min_improvement: 0.0
+
+monitoring_prod:
+  lookback_hours_default: 24
+  thresholds:
+    psi_warn: 0.10
+    psi_fail: 0.20
+    max_error_rate_warn: 0.02
+    max_error_rate_fail: 0.05
+    max_p95_latency_ms_warn: 2500
+    max_p95_latency_ms_fail: 5000

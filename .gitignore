@@ -1,0 +1,49 @@
+__pycache__/
+*.pyc
+
+# envs / secrets
+.env
+.env.*
+!.env.example
+airflow/.env
+airflow/.env.*
+!airflow/.env.example
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# data
+data/raw/
+data/interim/
+data/processed/
+data/features/
+data/zips/*.zip
+!data/zips/.gitkeep
+
+# outputs
+outputs/*
+!outputs/.gitkeep
+!outputs/reports/
+!outputs/reports/**/
+!outputs/reports/**/*.md
+!outputs/reports/**/*.csv
+
+# artifacts / tracking
+baseline/
+models/
+!src/models/
+mlruns/
+.mlflow/
+.storage/
+
+# misc build artifacts
+*.db
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/

@@ -1,0 +1,39 @@
+# Git
+.git/
+.gitignore
+.github/
+
+# Python / env / caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.db
+dist/
+.cache/
+.DS_Store
+
+# Data & Artifacts
+data/raw/
+data/zips/
+data/interim/
+data/processed/
+data/features/
+outputs/
+models/
+mlruns/
+baseline/
+.storage/
+.mlflow/
+
+# Misc
+*.zip
+.vscode/
+.idea/
