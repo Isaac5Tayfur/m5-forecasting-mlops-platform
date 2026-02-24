@@ -104,7 +104,6 @@ def predict_batch(
         raise ValueError("end_d must be >= start_d")
 
     cutoff_d = start_d - 1
-    H = end_d - start_d + 1
 
     hist = df_history_long.copy()
     fut = df_future_skeleton.copy()

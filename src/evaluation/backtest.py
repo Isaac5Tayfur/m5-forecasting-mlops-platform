@@ -226,7 +226,7 @@ def run_backtest(
         md.append(f"- step: {step}\n")
         md.append(f"- feature_version: {feature_version}\n")
         md.append(f"- series: {df_full[['store_id','item_id']].drop_duplicates().shape[0]}\n")
-        md.append(f"- baseline: lag_28\n\n")
+        md.append("- baseline: lag_28\n\n")
 
         md.append("## Per-fold metrics (Model)\n\n")
         md.append(metrics_df.to_markdown(index=False))

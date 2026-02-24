@@ -14,7 +14,6 @@ import json
 from pathlib import Path
 from typing import Optional
 
-import joblib
 import pandas as pd
 
 from src.data.helpers import get_future_skeleton
@@ -49,7 +48,6 @@ def _as_of_to_cutoff_d_int(as_of_date: str) -> int:
     """Map YYYY-MM-DD to M5 cutoff d_int using raw.calendar."""
     from sqlalchemy import text
     from sqlalchemy.exc import SQLAlchemyError
-    from src.utils.db import get_engine
 
     engine = get_engine()
     try:

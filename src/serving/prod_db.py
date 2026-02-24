@@ -8,8 +8,6 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from src.utils.logs import logger
-
 
 PROD_SCHEMA_SQL = """
 CREATE SCHEMA IF NOT EXISTS prod;
